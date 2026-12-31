@@ -26,6 +26,7 @@ solution_dir=$(realpath "${2%/}")
 wine_solution_dir="/root/.wine/drive_c/users/root/Documents/"
 output_dir=$(realpath "${3%/}")
 results_file="${output_dir}/results.json"
+features='{"tests": []}'
 
 # Create the output directory if it doesn't exist
 mkdir -p "${output_dir}"
@@ -42,9 +43,9 @@ test_output=$(wine cmd /c "${test_file}" 2>&1)
 # Write the results.json file based on the exit code of the command that was 
 # just executed that tested the implementation file
 if [ $? -eq 0 ]; then
-    jq -n '{version: 1, status: "pass"}' > ${results_file}
+    jq -n --argjson features "${features}" '{features: $features, status: "pass"}' > ${results_file}
 else
-    jq -n --arg output "${test_output}" '{version: 1, status: "fail", message: $output}' > ${results_file}
+    jq -n --argjson features "${features}" --arg output "${test_output}" '{features: $features, status: "fail", message: $output}' > ${results_file}
 fi
 
 echo "${slug}: done"

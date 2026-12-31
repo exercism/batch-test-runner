@@ -22,6 +22,19 @@ To run the tests of an arbitrary exercise using the Docker image, do the followi
 
 Once the test runner has finished, its results will be written to `<output-dir>/results.json`.
 
+## Features
+
+Every `results.json` has a `features` key, which lists the features supported by this test runner.
+It takes the place of the `version` key.
+
+```json
+"features": {
+  "tests": []
+}
+```
+
+This test runner supports no optional features yet, so the list is empty.
+
 ## Run the tests
 
 To run the tests to verify the behavior of the test runner, do the following:
